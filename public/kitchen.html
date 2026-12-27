@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kitchen Display (KDS) — Khalo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/ops.css" />
+</head>
+<body class="kds-body">
+  <header class="ops-bar">
+    <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+      <a href="/" class="brand-mark" style="font-size:1.15rem;color:#fff">
+        <span class="logo-orb" style="width:28px;height:28px;border-radius:9px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 13h16a8 8 0 0 1-16 0Z"/></svg>
+        </span>
+        <span>Khalo KDS</span>
+      </a>
+      <nav class="ops-nav-links">
+        <a href="/staff">Floor Map</a>
+        <a href="/kitchen" class="active">Kitchen KDS</a>
+        <a href="/admin">Admin</a>
+      </nav>
+    </div>
+    <div class="ops-bar-right">
+      <button class="btn btn-glass btn-sm" id="soundToggle">🔔 Sound On</button>
+      <span class="live-dot" id="kdsLiveState">LIVE</span>
+      <span class="chip chip-muted" id="kdsUserChip" style="background:#2c221a;color:#e5d9cc">Checking...</span>
+      <button class="btn btn-glass btn-sm" id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <main class="ops-main">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.65rem">
+      <div class="station-tabs" id="stationTabs" style="margin:0">
+        <button class="station-tab active" data-station="all">All Stations</button>
+        <button class="station-tab" data-station="tandoor">🔥 Tandoor</button>
+        <button class="station-tab" data-station="curry">🍛 Curry &amp; Mains</button>
+        <button class="station-tab" data-station="chaat">🥘 Chaat &amp; Starters</button>
+        <button class="station-tab" data-station="bar">☕ Bar &amp; Chai</button>
+        <button class="station-tab" data-station="dessert">🍨 Desserts</button>
+      </div>
+      <div style="font-size:0.84rem;color:#cbbcaf">
+        SLA: <span style="color:#4ade80;font-weight:700">&lt;8m</span> · <span style="color:#fbbf24;font-weight:700">8–15m</span> · <span style="color:#f87171;font-weight:700">&gt;15m</span>
+      </div>
+    </div>
+
+    <div class="kds-grid" id="kdsGrid">
+      <div style="color:#cbbcaf;padding:2rem">Loading live kitchen tickets...</div>
+    </div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/kitchen.js"></script>
+</body>
+</html>

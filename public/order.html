@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order — Khalo Pune</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/customer.css" />
+</head>
+<body class="cust-body">
+  <header class="cust-header">
+    <div class="cust-header-inner">
+      <div class="cust-brand-wrap">
+        <a href="/" class="brand-mark" style="font-size:1.15rem">
+          <span class="logo-orb" style="width:28px;height:28px;border-radius:9px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 13h16a8 8 0 0 1-16 0Z"/><path d="M12 5a2 2 0 1 1 0 4"/></svg>
+          </span>
+          <span>Khalo</span>
+        </a>
+        <span class="table-pill" id="tableCodeBadge">T01</span>
+      </div>
+
+      <div class="header-tools">
+        <button class="icon-btn accent" id="callWaiterBtn" title="Call Waiter">
+          <span>🔔</span><span class="btn-lbl">Waiter</span>
+        </button>
+        <button class="icon-btn" id="wifiBtn" title="Wi-Fi Details">
+          <span>📶</span><span class="btn-lbl">Wi-Fi</span>
+        </button>
+        <button class="icon-btn" id="rewardsBtn" title="Reward Points">
+          <span>★</span><span id="pointsHeaderBadge">0 pts</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="cust-container">
+    <!-- Welcome + Quick Tiles -->
+    <section class="cust-hero-strip">
+      <div class="cust-welcome">
+        <span class="chip" style="background:rgba(255,140,58,0.22);color:#ffd2aa">Koregaon Park · Pune</span>
+        <h1 id="restName">Khalo Kitchen</h1>
+        <p id="restTagline">Scan · Savor · Track your order live</p>
+      </div>
+      <div class="quick-action-grid">
+        <button class="quick-tile" id="quickAi">
+          <strong>✦ AI Dish Guide</strong>
+          <span>Taste, budget &amp; allergy filter</span>
+        </button>
+        <button class="quick-tile" id="quickGame">
+          <strong>🎮 Tic-Tac-Toe</strong>
+          <span>Solo or vs another table</span>
+        </button>
+        <button class="quick-tile" id="quickWaiter">
+          <strong>🔔 Call Waiter</strong>
+          <span>Water, cutlery, allergy help</span>
+        </button>
+        <button class="quick-tile" id="quickWifi">
+          <strong>📶 Free Wi-Fi</strong>
+          <span>Tap for guest password</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main View Tabs -->
+    <nav class="view-tabs" aria-label="Dining views">
+      <button class="view-tab active" data-view="menu">Menu</button>
+      <button class="view-tab" data-view="orders">Live Order &amp; Bill<span class="badge-dot hidden" id="ordersTabDot"></span></button>
+      <button class="view-tab" data-view="play">Play Game</button>
+    </nav>
+
+    <!-- VIEW 1: MENU -->
+    <section id="viewMenu">
+      <div class="deals-strip" id="dealsStrip"></div>
+
+      <div class="filter-bar">
+        <div class="search-row">
+          <input class="search-input" id="searchInput" type="search" placeholder="Search misal, tikka, mastani, solkadhi..." />
+          <button class="btn btn-dark btn-sm" id="aiBtn">✦ AI Pick</button>
+        </div>
+
+        <div class="chip-row" aria-label="Dietary and allergen filters">
+          <button class="filter-chip" id="filterVeg">🟢 Veg Only</button>
+          <button class="filter-chip" id="filterNonVeg">🔺 Non-Veg</button>
+          <button class="filter-chip" id="filterSpicy">🌶 Spicy</button>
+          <button class="filter-chip" id="filterBudget">Under ₹250</button>
+          <button class="filter-chip" data-exclude-allergen="peanuts">No Peanuts</button>
+          <button class="filter-chip" data-exclude-allergen="dairy">No Dairy</button>
+          <button class="filter-chip" data-exclude-allergen="gluten">Gluten-Free</button>
+          <button class="filter-chip" data-exclude-allergen="nuts">No Nuts</button>
+        </div>
+
+        <div class="cat-pills" id="categoryPills"></div>
+      </div>
+
+      <div class="allergy-banner" style="margin-bottom:0.9rem">
+        <span>⚠</span>
+        <div><strong>Allergy Notice:</strong> Always confirm allergies with staff before ordering. Our Pune kitchen handles peanuts, dairy, gluten, nuts, and shellfish in shared spaces.</div>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <div class="order-card" style="grid-column:1/-1;text-align:center;padding:2rem">Loading Khalo menu...</div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LIVE ORDERS & BILL -->
+    <section id="viewOrders" class="hidden">
+      <div id="ordersList"></div>
+    </section>
+
+    <!-- VIEW 3: TIC-TAC-TOE GAME -->
+    <section id="viewPlay" class="hidden">
+      <div id="tttMount"></div>
+    </section>
+  </main>
+
+  <!-- Floating Cart Bar -->
+  <div class="cart-bar hidden" id="cartBar">
+    <div class="cart-bar-info">
+      <strong id="cartBarTitle">0 items</strong>
+      <span id="cartBarSub">Prices &amp; GST verified by server</span>
+    </div>
+    <button class="btn btn-primary btn-sm" id="openCartBtn">View Cart &amp; Order →</button>
+  </div>
+
+  <!-- Modal / Drawer Host -->
+  <div id="modalHost"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/ttt.js"></script>
+  <script src="/js/customer.js"></script>
+</body>
+</html>

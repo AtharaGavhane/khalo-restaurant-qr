@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin &amp; QR Studio — Khalo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/ops.css" />
+</head>
+<body class="ops-body">
+  <header class="ops-bar no-print">
+    <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+      <a href="/" class="brand-mark" style="font-size:1.15rem">
+        <span class="logo-orb" style="width:28px;height:28px;border-radius:9px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 13h16a8 8 0 0 1-16 0Z"/></svg>
+        </span>
+        <span>Khalo Admin</span>
+      </a>
+      <nav class="ops-nav-links">
+        <a href="/staff">Floor Map</a>
+        <a href="/kitchen">Kitchen KDS</a>
+        <a href="/admin" class="active">Admin Studio</a>
+      </nav>
+    </div>
+    <div class="ops-bar-right">
+      <span class="chip chip-muted" id="adminUserChip">Checking...</span>
+      <button class="btn btn-ghost btn-sm" id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <main class="ops-main">
+    <nav class="admin-tabs no-print" id="adminTabs">
+      <button class="admin-tab active" data-tab="dashboard">📊 Sales Dashboard</button>
+      <button class="admin-tab" data-tab="menu">🍽 Menu Manager</button>
+      <button class="admin-tab" data-tab="deals">🏷 Deals &amp; Coupons</button>
+      <button class="admin-tab" data-tab="tables">📱 Tables &amp; QR Codes</button>
+      <button class="admin-tab" data-tab="settings">⚙ Settings &amp; Wi-Fi</button>
+    </nav>
+
+    <section id="adminContent">Loading dashboard...</section>
+  </main>
+
+  <div id="opsModalHost"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

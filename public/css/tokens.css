@@ -1,0 +1,314 @@
+/* =====================================================================
+   Khalo — Design System Tokens (Pune Modern Hospitality)
+   Responsive from 360px mobile up to 4K displays
+   ===================================================================== */
+
+:root {
+  /* Brand Palette */
+  --khalo-saffron: #e86a1c;
+  --khalo-saffron-bright: #ff8c3a;
+  --khalo-saffron-deep: #b8440a;
+  --khalo-amber: #f5b041;
+  --khalo-kokum: #d6336c;
+  --khalo-veg: #15803d;
+  --khalo-nonveg: #b91c1c;
+  --khalo-info: #2563eb;
+
+  /* Warm Dark Surfaces (Landing & KDS) */
+  --ink-950: #0f0b08;
+  --ink-900: #17120e;
+  --ink-850: #211913;
+  --ink-800: #2c221a;
+  --ink-700: #3d3025;
+  --ink-500: #877667;
+  --ink-300: #cbbcaf;
+  --ink-100: #f5eee6;
+
+  /* Warm Light Surfaces (Customer Menu & Admin) */
+  --paper-0: #ffffff;
+  --paper-50: #fcf8f3;
+  --paper-100: #f5ede3;
+  --paper-200: #e9ddd0;
+  --paper-300: #d6c5b3;
+  --text-strong: #1c1510;
+  --text-body: #4a3c31;
+  --text-muted: #786759;
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, ui-monospace, monospace;
+
+  /* Radii & Shadows */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  --shadow-sm: 0 2px 10px rgba(24, 16, 10, 0.06);
+  --shadow-md: 0 10px 30px rgba(24, 16, 10, 0.1);
+  --shadow-lg: 0 24px 60px rgba(15, 11, 8, 0.22);
+  --shadow-glow: 0 12px 40px rgba(232, 106, 28, 0.34);
+
+  /* Layout */
+  --max-w: min(1440px, 94vw);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: clamp(15px, 0.22vw + 14.2px, 19px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-strong);
+  background: var(--paper-50);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--khalo-saffron);
+  outline-offset: 2px;
+}
+
+/* FSSAI Veg / Non-Veg Square Mark */
+.diet-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1.7px solid var(--khalo-veg);
+  background: #fff;
+  flex-shrink: 0;
+}
+.diet-mark::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--khalo-veg);
+}
+.diet-mark.nonveg {
+  border-color: var(--khalo-nonveg);
+}
+.diet-mark.nonveg::after {
+  width: 0;
+  height: 0;
+  border-radius: 0;
+  background: transparent;
+  border-left: 4.5px solid transparent;
+  border-right: 4.5px solid transparent;
+  border-bottom: 8px solid var(--khalo-nonveg);
+}
+
+/* Shared Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  padding: 0.68rem 1.35rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.1;
+  transition: transform 0.2s var(--ease-out), background 0.2s, box-shadow 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--khalo-saffron-bright), var(--khalo-saffron-deep));
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(232, 106, 28, 0.28);
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(232, 106, 28, 0.38);
+}
+
+.btn-dark {
+  background: var(--ink-900);
+  color: var(--ink-100);
+}
+.btn-dark:hover:not(:disabled) { background: var(--ink-800); }
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--paper-300);
+  color: var(--text-strong);
+}
+.btn-ghost:hover:not(:disabled) { background: var(--paper-100); }
+
+.btn-glass {
+  background: rgba(255, 248, 240, 0.1);
+  border-color: rgba(255, 244, 230, 0.24);
+  color: #fff;
+  backdrop-filter: blur(12px);
+}
+.btn-glass:hover:not(:disabled) {
+  background: rgba(255, 248, 240, 0.18);
+  border-color: rgba(255, 244, 230, 0.42);
+}
+
+.btn-success {
+  background: #16a34a;
+  color: #fff;
+}
+.btn-success:hover:not(:disabled) { background: #15803d; }
+
+.btn-danger {
+  background: #dc2626;
+  color: #fff;
+}
+.btn-danger:hover:not(:disabled) { background: #b91c1c; }
+
+.btn-sm { padding: 0.44rem 0.9rem; font-size: 0.82rem; }
+.btn-block { width: 100%; }
+
+/* Brand Mark */
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+.brand-mark .logo-orb {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--khalo-saffron-bright), var(--khalo-saffron-deep));
+  box-shadow: 0 6px 18px rgba(232, 106, 28, 0.35);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+/* Global Toast Stack */
+.toast-stack {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--r-md);
+  background: var(--ink-900);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.88rem;
+  font-weight: 500;
+  animation: toastIn 0.28s var(--ease-out);
+}
+.toast.success { border-left: 4px solid #22c55e; }
+.toast.error { border-left: 4px solid #ef4444; }
+.toast.warn { border-left: 4px solid #f59e0b; }
+.toast.info { border-left: 4px solid var(--khalo-saffron-bright); }
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(-10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Allergy Mandatory Disclaimer Box */
+.allergy-banner {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  padding: 0.8rem 1rem;
+  border-radius: var(--r-md);
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  color: #9a3412;
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+.allergy-banner strong { color: #7c2d12; }
+
+/* Badges */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: var(--r-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.chip-saffron { background: rgba(232, 106, 28, 0.12); color: #b8440a; }
+.chip-green { background: rgba(21, 128, 61, 0.12); color: #166534; }
+.chip-red { background: rgba(185, 28, 28, 0.12); color: #991b1b; }
+.chip-amber { background: rgba(217, 119, 6, 0.15); color: #92400e; }
+.chip-rose { background: rgba(214, 51, 108, 0.12); color: #9d174d; }
+.chip-muted { background: var(--paper-100); color: var(--text-muted); }
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Utilities */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.mono { font-family: var(--font-mono); }
+.hidden { display: none !important; }

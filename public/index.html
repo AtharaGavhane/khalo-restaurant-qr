@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khalo — Modern Pune QR Restaurant Ordering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/landing.css" />
+</head>
+<body class="landing-body">
+  <!-- Ambient Soft Light Glow Field -->
+  <div class="ambient-field" aria-hidden="true">
+    <div class="glow-orb one"></div>
+    <div class="glow-orb two"></div>
+    <div class="glow-orb three"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="landing-nav" id="landingNav">
+    <a href="/" class="brand-mark" aria-label="Khalo Home">
+      <span class="logo-orb" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 13h16a8 8 0 0 1-16 0Z"/><path d="M12 5a2 2 0 1 1 0 4"/><path d="M8 19h8"/>
+        </svg>
+      </span>
+      <span>Khalo</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#signatures">Pune Signatures</a>
+      <a href="#platform">Live Platform</a>
+      <a href="#ai-dining">AI &amp; Games</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="/login" class="btn btn-glass btn-sm">Team Login</a>
+      <a href="/order?table=T01" class="btn btn-primary btn-sm">Scan &amp; Order Demo</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero with Parallax Background + Glass Depth Card -->
+    <section class="hero">
+      <div class="hero-bg-layer" aria-hidden="true">
+        <img src="/assets/hero-feast.jpg" alt="Moody Pune culinary table spread with Misal Pav, Paneer Tikka and Solkadhi" />
+      </div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="hero-grid">
+        <div>
+          <span class="hero-kicker hero-anim">
+            <span class="dot"></span>
+            Koregaon Park · Pune, India
+          </span>
+          <h1 class="hero-anim">
+            Scan. Savor.<br /><em>Order Pune</em><br />Effortlessly.
+          </h1>
+          <p class="hero-sub hero-anim">
+            Khalo turns every table QR into a warm digital dining room — with allergen-aware AI picks, live kitchen tracking, table-to-table games, instant split bills, and one-tap floor &amp; KDS sync.
+          </p>
+          <div class="hero-cta-row hero-anim">
+            <a href="/order?table=T01" class="btn btn-primary">Try Table T01 Menu →</a>
+            <a href="/staff" class="btn btn-glass">Staff Floor Map</a>
+            <a href="/kitchen" class="btn btn-glass">Kitchen KDS</a>
+          </div>
+          <div class="hero-meta hero-anim">
+            <div class="hero-stat">
+              <strong>&lt; 2 sec</strong>
+              <span>QR to live menu</span>
+            </div>
+            <div class="hero-stat">
+              <strong>5 Stations</strong>
+              <span>Real-time KDS routing</span>
+            </div>
+            <div class="hero-stat">
+              <strong>100% Server</strong>
+              <span>Calculated prices &amp; GST</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-stage hero-anim">
+          <div class="tilt-card" id="heroTiltCard">
+            <img class="showcase-img" src="/assets/dish-misal.jpg" alt="Kolhapuri Misal Pav in hammered copper bowl" />
+            <div class="showcase-meta">
+              <div>
+                <h3>Kolhapuri Misal Pav</h3>
+                <p>कोल्हापुरी मिसळ · Spicy 🌶🌶🌶 · Chaat Station</p>
+              </div>
+              <span class="showcase-price">₹195</span>
+            </div>
+          </div>
+
+          <div class="float-pill p-top" aria-hidden="true">
+            <span class="float-icon">✦</span>
+            <div>
+              <strong>Live Order Sync</strong>
+              <span>Table T04 → Tandoor KDS</span>
+            </div>
+          </div>
+
+          <div class="float-pill p-bottom" aria-hidden="true">
+            <span class="float-icon">⚑</span>
+            <div>
+              <strong>Allergy-Safe Filter</strong>
+              <span>AI checks peanuts, dairy &amp; gluten</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature Pune Dishes -->
+    <section class="section" id="signatures">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Fresh From Koregaon Park</span>
+            <h2>Crafted for Pune cravings</h2>
+          </div>
+          <p class="section-desc">
+            Every dish ships with FSSAI veg/non-veg marks, spice meters, portion choices, allergen badges, and crisp visuals that stay sharp from mobile to 4K.
+          </p>
+        </div>
+
+        <div class="dish-showcase-grid reveal-group">
+          <article class="glass-dish-card reveal-item">
+            <div class="glass-dish-media">
+              <img src="/assets/dish-misal.jpg" alt="Kolhapuri Misal Pav" loading="lazy" />
+            </div>
+            <span class="chip chip-saffron">Bestseller</span>
+            <h3>Kolhapuri Misal Pav</h3>
+            <p>Fiery matki tarri, crunchy golden farsan, diced onion, lime, and toasted buttered pav.</p>
+            <div class="dish-card-foot">
+              <strong>₹195</strong>
+              <a href="/order?table=T01" class="btn btn-glass btn-sm">Order Now</a>
+            </div>
+          </article>
+
+          <article class="glass-dish-card reveal-item">
+            <div class="glass-dish-media">
+              <img src="/assets/dish-mastani.jpg" alt="Pune Alphonso Mango Mastani & Ukadiche Modak" loading="lazy" />
+            </div>
+            <span class="chip chip-rose">Chef's Pick</span>
+            <h3>Mango Mastani &amp; Modak</h3>
+            <p>Thick Ratnagiri Alphonso shake crowned with gelato, saffron &amp; warm jaggery ukadiche modaks.</p>
+            <div class="dish-card-foot">
+              <strong>₹235</strong>
+              <a href="/order?table=T02" class="btn btn-glass btn-sm">Order Now</a>
+            </div>
+          </article>
+
+          <article class="glass-dish-card reveal-item">
+            <div class="glass-dish-media">
+              <svg viewBox="0 0 360 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI Taste Match Preview">
+                <defs>
+                  <radialGradient id="aiGrad" cx="50%" cy="40%" r="70%">
+                    <stop offset="0%" stop-color="#ff8c3a" stop-opacity="0.5"/>
+                    <stop offset="100%" stop-color="#1c120d"/>
+                  </radialGradient>
+                </defs>
+                <rect width="360" height="270" fill="url(#aiGrad)"/>
+                <circle cx="180" cy="122" r="76" fill="none" stroke="#ffbd73" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 6"/>
+                <circle cx="180" cy="122" r="48" fill="#e86a1c" fill-opacity="0.25" stroke="#ff9c54" stroke-width="2"/>
+                <text x="180" y="130" text-anchor="middle" fill="#fff" font-size="28" font-family="Fraunces, serif" font-weight="700">96%</text>
+                <rect x="64" y="212" width="76" height="28" rx="14" fill="#ffffff" fill-opacity="0.14"/>
+                <text x="102" y="230" text-anchor="middle" fill="#ffe5cc" font-size="11" font-weight="700" font-family="system-ui">SPICY</text>
+                <rect x="148" y="212" width="74" height="28" rx="14" fill="#15803d" fill-opacity="0.55"/>
+                <text x="185" y="230" text-anchor="middle" fill="#dcfce7" font-size="11" font-weight="700" font-family="system-ui">VEG ONLY</text>
+                <rect x="230" y="212" width="66" height="28" rx="14" fill="#e86a1c" fill-opacity="0.55"/>
+                <text x="263" y="230" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="system-ui">&lt; ₹300</text>
+              </svg>
+            </div>
+            <span class="chip chip-green">Rule-Based AI</span>
+            <h3>Taste &amp; Allergy Concierge</h3>
+            <p>Instant match scores tuned to spice, budget, and allergy exclusions — always paired with staff check.</p>
+            <div class="dish-card-foot">
+              <strong>Free</strong>
+              <a href="/order?table=T03" class="btn btn-glass btn-sm">Ask Khalo AI</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete 4-Screen Real-Time Platform -->
+    <section class="section" id="platform">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Connected Via Socket.IO + MySQL</span>
+            <h2>One table scan. Four fast screens.</h2>
+          </div>
+          <p class="section-desc">
+            Lavish where guests look, laser-fast where teams work. Staff and kitchen dashboards strip heavy motion for instant clarity.
+          </p>
+        </div>
+
+        <div class="ecosystem-grid reveal-group">
+          <a href="/order?table=T01" class="role-card reveal-item">
+            <span class="role-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M20 14v7h-3"/></svg>
+            </span>
+            <h3>Customer QR App</h3>
+            <p>Mobile-first menu, deals, rewards, Wi-Fi card, call waiter, split bill, demo UPI/card/cash, receipt, review &amp; Tic-Tac-Toe.</p>
+            <span class="role-link">Open Table T01 →</span>
+          </a>
+
+          <a href="/staff" class="role-card reveal-item">
+            <span class="role-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M10 4v16"/></svg>
+            </span>
+            <h3>Staff Floor Map</h3>
+            <p>Live dining zones, glowing help pings, cash bill alerts, and one-tap Accept &amp; Send to Kitchen routing.</p>
+            <span class="role-link">Open Staff View →</span>
+          </a>
+
+          <a href="/kitchen" class="role-card reveal-item">
+            <span class="role-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M5 10h14l-1 10H6L5 10Z"/><path d="M8 10V8a4 4 0 0 1 8 0v2"/></svg>
+            </span>
+            <h3>Kitchen Display (KDS)</h3>
+            <p>High-contrast dark board with live SLA timers, allergy flags, audio chime, and 5 dedicated station tabs.</p>
+            <span class="role-link">Open Kitchen KDS →</span>
+          </a>
+
+          <a href="/admin" class="role-card reveal-item">
+            <span class="role-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>
+            </span>
+            <h3>Admin &amp; QR Studio</h3>
+            <p>Sales analytics, menu &amp; deal CRUD, printable table QR tent cards, GST settings, and Wi-Fi credentials.</p>
+            <span class="role-link">Open Admin Panel →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights Strip -->
+    <section class="section" id="ai-dining">
+      <div class="section-inner">
+        <div class="feature-strip reveal-group">
+          <div class="reveal-item">
+            <h4>🎮 Table-vs-Table Tic-Tac-Toe</h4>
+            <p>Challenge the bot solo or share a 4-letter code over Socket.IO to battle the table across the courtyard while your tikka sizzles.</p>
+          </div>
+          <div class="reveal-item">
+            <h4>🛡 Secure by Default</h4>
+            <p>Bcrypt passwords, JWT role auth, parameterized MySQL queries, input validation, and 100% server-calculated totals &amp; GST.</p>
+          </div>
+          <div class="reveal-item">
+            <h4>♿ Accessible &amp; Reduced-Motion</h4>
+            <p>Respects <span class="mono">prefers-reduced-motion</span>, crisp SVG icons &amp; illustrations, keyboard focus rings, and fluid 360px–4K scaling.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="footer-inner">
+      <div><strong>Khalo Kitchen</strong> · Lane 6, Koregaon Park, Pune 411001 · Demo System (No real payments)</div>
+      <div style="display:flex;gap:1.1rem;flex-wrap:wrap;">
+        <a href="/order?table=T01">T01</a>
+        <a href="/order?table=T02">T02</a>
+        <a href="/staff">Staff</a>
+        <a href="/kitchen">Kitchen</a>
+        <a href="/admin">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/vendor/gsap/gsap.min.js"></script>
+  <script src="/vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/landing.js"></script>
+</body>
+</html>
