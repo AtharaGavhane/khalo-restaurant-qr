@@ -91,11 +91,15 @@ window.Khalo = (() => {
     );
   }
 
-  // Bespoke sharp-at-4K SVG dish illustrations keyed by illustration_key
+  // Real food photography with crisp SVG fallback
   function dishVisual(item, cls = '') {
     if (item.image_url) {
-      return `<img class="${esc(cls)}" src="${esc(item.image_url)}" alt="${esc(item.name)}" loading="lazy" />`;
+      return `<img class="${esc(cls)}" src="${esc(item.image_url)}" alt="${esc(item.name)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover" onerror="this.onerror=null;this.parentElement.innerHTML=Khalo.dishSvg(${JSON.stringify({ id: item.id, name: item.name, illustration_key: item.illustration_key }).replace(/"/g, '&quot;')},'${esc(cls)}')" />`;
     }
+    return dishSvg(item, cls);
+  }
+
+  function dishSvg(item, cls = '') {
     const palettes = {
       misal: ['#3b170e', '#e85d04', '#ffba08', 'MISAL'],
       vadi: ['#1b3a28', '#52b788', '#f4d35e', 'VADI'],
@@ -165,5 +169,5 @@ window.Khalo = (() => {
     `;
   }
 
-  return { esc, money, api, toast, spiceLabel, spiceFlames, formatTimeAgo, stationName, dishVisual };
+  return { esc, money, api, toast, spiceLabel, spiceFlames, formatTimeAgo, stationName, dishVisual, dishSvg };
 })();

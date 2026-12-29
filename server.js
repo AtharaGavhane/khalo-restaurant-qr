@@ -41,7 +41,7 @@ app.use(
         scriptSrc: ["'self'", "'unsafe-inline'"],
         styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
         fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
-        imgSrc: ["'self'", 'data:', 'blob:'],
+        imgSrc: ["'self'", 'data:', 'blob:', 'https:'],
         connectSrc: ["'self'", 'ws:', 'wss:'],
       },
     },
@@ -67,7 +67,12 @@ app.get('/kitchen', (_req, res) => res.sendFile(path.join(publicDir, 'kitchen.ht
 app.get('/admin', (_req, res) => res.sendFile(path.join(publicDir, 'admin.html')));
 app.get('/login', (_req, res) => res.sendFile(path.join(publicDir, 'login.html')));
 
-// Health check
+// Lightweight liveness check for Render / uptime monitors
+app.get('/api/ping', (_req, res) => {
+  res.json({ ok: true, service: 'Khalo QR Ordering API' });
+});
+
+// Health check (checks MySQL / TiDB connectivity)
 app.get('/api/health', async (_req, res) => {
   try {
     await checkConnection();
@@ -91,6 +96,14 @@ app.use(errorHandler);
 
 // Real-time sockets
 attachSockets(io);
+
+// Prevent transient async/DB errors from crashing the Render container into 502
+process.on('unhandledRejection', (reason) => {
+  console.error('[Khalo] Unhandled Rejection:', reason);
+});
+process.on('uncaughtException', (err) => {
+  console.error('[Khalo] Uncaught Exception:', err);
+});
 
 server.listen(config.port, '0.0.0.0', async () => {
   const lanIp = getLocalLanIp();

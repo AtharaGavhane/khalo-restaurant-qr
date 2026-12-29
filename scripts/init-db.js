@@ -30,7 +30,9 @@ async function run() {
     user,
     password,
     multipleStatements: true,
-    ...(process.env.DB_SSL === 'true' ? { ssl: { rejectUnauthorized: false } } : {}),
+    ...(process.env.DB_SSL === 'true'
+      ? { ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: false } }
+      : {}),
   });
 
   try {

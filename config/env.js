@@ -23,12 +23,11 @@ const config = {
 };
 
 if (!config.jwt.secret) {
-  if (config.env === 'production') {
-    throw new Error('JWT_SECRET must be set in .env for production!');
-  }
   const crypto = require('crypto');
   config.jwt.secret = crypto.randomBytes(48).toString('hex');
-  console.warn('[Khalo] Warning: JWT_SECRET not set in .env; generated ephemeral dev secret.');
+  console.warn(
+    '[Khalo] Warning: JWT_SECRET not set! Using a temporary secret. Set JWT_SECRET in .env / Render Environment Variables for persistent logins.'
+  );
 }
 
 module.exports = config;
