@@ -3,12 +3,5 @@ node_modules/
 *.log
 .DS_Store
 Thumbs.db
-
-node_modules
-dist
-.vercel
-
-node_modules
-dist
-.vercel
-.env
+dist/
+.vercel/
